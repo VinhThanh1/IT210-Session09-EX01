@@ -1,0 +1,8 @@
+Nguyên nhân xảy ra lỗi là do sử dụng HttpServletRequest để lưu giỏ hàng.
+Dữ liệu trong request chỉ tồn tại trong phạm vi của một request duy nhất.
+Khi người dùng thực hiện hành động thêm vào giỏ hàng tại /add-to-cart, hệ thống lưu dữ liệu vào request.
+Tuy nhiên sau đó sử dụng redirect sang /checkout, trình duyệt sẽ tạo ra một request mới.
+Request mới này không còn chứa dữ liệu đã lưu trước đó.
+Vì vậy, giỏ hàng bị mất dữ liệu và trả về kích thước bằng 0.
+Kết luận: Lỗi không phải do redirect, mà do sử dụng sai phạm vi lưu trữ dữ liệu.
+HttpServletRequest không phù hợp để lưu dữ liệu cần tồn tại qua nhiều request.
